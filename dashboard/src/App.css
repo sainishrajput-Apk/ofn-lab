@@ -1,0 +1,19 @@
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px; text-align: left; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.sub, .note, .legend { opacity: 0.75; font-size: 0.9rem; }
+.controls { display: grid; gap: 14px; margin: 20px 0; }
+.controls label { display: grid; gap: 6px; }
+.controls input { width: 100%; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.results div { border: 1px solid rgba(128,128,128,0.4); border-radius: 8px; padding: 8px 10px; display: grid; gap: 2px; }
+.results span { font-size: 0.8rem; opacity: 0.75; }
+.chart { width: 100%; height: auto; }
+.chart text { fill: currentColor; font-size: 11px; }
+.chart .grid { stroke: rgba(128,128,128,0.35); }
+.chart polyline { fill: none; stroke-width: 2.5; }
+.chart .flat, .k.flat { stroke: #2563eb; background: #2563eb; }
+.chart .dn { stroke: #d97706; stroke-dasharray: 6 4; }
+.k { display: inline-block; width: 18px; height: 3px; margin: 0 6px 2px 12px; }
+.k.dn { background: #d97706; }
+.controls label { display: block; }
+.controls input { display: block; margin-top: 6px; }

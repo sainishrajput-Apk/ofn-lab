@@ -1,0 +1,108 @@
+[
+ {
+  "fn": "encounterRate",
+  "args": [
+   10,
+   0.001,
+   1.4
+  ],
+  "expected": 0.027999999999999997
+ },
+ {
+  "fn": "encounterRate",
+  "args": [
+   30,
+   0.0005,
+   1.0
+  ],
+  "expected": 0.03
+ },
+ {
+  "fn": "detectionProbability",
+  "args": [
+   0.5,
+   0.8,
+   5,
+   2
+  ],
+  "expected": 0.721145199073066
+ },
+ {
+  "fn": "detectionProbability",
+  "args": [
+   0.2,
+   0.9,
+   10,
+   2
+  ],
+  "expected": 0.6292601568000001
+ },
+ {
+  "fn": "reportRate",
+  "args": [
+   0.03,
+   0.6,
+   0.5
+  ],
+  "expected": 0.009
+ },
+ {
+  "fn": "meanTime",
+  "args": [
+   0.004
+  ],
+  "expected": 250.0
+ },
+ {
+  "fn": "medianTime",
+  "args": [
+   0.004
+  ],
+  "expected": 173.2867951399863
+ },
+ {
+  "fn": "pFound",
+  "args": [
+   0.004,
+   600
+  ],
+  "expected": 0.9092820467105875
+ },
+ {
+  "fn": "pFound",
+  "args": [
+   0.0001,
+   3600
+  ],
+  "expected": 0.302323673928969
+ },
+ {
+  "fn": "linkablePairs",
+  "args": [
+   50,
+   0.3
+  ],
+  "expected": 110.25
+ },
+ {
+  "fn": "pFoundVarying",
+  "args": [
+   600
+  ],
+  "expected": 0.4692664152412619
+ },
+ {
+  "fn": "pFoundVarying",
+  "args": [
+   3600
+  ],
+  "expected": 0.9877323713467161
+ },
+ {
+  "fn": "pFoundVarying",
+  "args": [
+   86400
+  ],
+  "expected": 1.0
+ }
+]
