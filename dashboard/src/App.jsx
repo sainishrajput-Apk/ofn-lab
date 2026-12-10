@@ -26,10 +26,10 @@ const pct = (p) => (p * 100).toFixed(1) + '%'
 const hh = (h) => String(h).padStart(2, '0') + ':00'
 
 const W = 600, H = 260, L = 44, R = 12, T = 12, B = 32
-const sx = (h) => L + (h / 24) * (W - L - R)
+const sx = (h, span) => L + (h / span) * (W - L - R)
 const sy = (p) => T + (1 - p) * (H - T - B)
-const poly = (pts, key) =>
-  pts.map((p) => sx(p.h).toFixed(1) + ',' + sy(p[key]).toFixed(1)).join(' ')
+const poly = (pts, key, span) =>
+  pts.map((p) => sx(p.h, span).toFixed(1) + ',' + sy(p[key]).toFixed(1)).join(' ')
 
 export default function App() {
   const [density, setDensity] = useState(20)
@@ -41,18 +41,21 @@ export default function App() {
     const pd = detectionProbability(A.duty, A.pRx, A.dwell, tAdv)
     const rate = reportRate(enc, pd, A.pOnline)
     const rateAt = (s) => rate * activity((hour + s / 3600) % 24)
+    // Chart span adapts: about 5 median times, between 10 min and 24 h.
+    const span = Math.min(24, Math.max(1 / 6, (5 * Math.LN2) / (rate * 3600)))
     const pts = []
-    for (let min = 0; min <= 1440; min += 10) {
+    for (let i = 0; i <= 120; i++) {
+      const h = (span * i) / 120
       pts.push({
-        h: min / 60,
-        flat: pFound(rate, min * 60),
-        dn: pFoundVarying(rateAt, min * 60, 200),
+        h,
+        flat: pFound(rate, h * 3600),
+        dn: pFoundVarying(rateAt, h * 3600, 200),
       })
     }
-    return { enc, pd, rate, pts }
+    const p1h = pFoundVarying(rateAt, 3600, 200)
+    const p24h = pFoundVarying(rateAt, 86400, 1000)
+    return { enc, pd, rate, pts, span, p1h, p24h }
   }, [density, tAdv, hour])
-
-  const last = m.pts[m.pts.length - 1]
 
   return (
     <main>
@@ -84,23 +87,25 @@ export default function App() {
         <div><span>Detection p_d</span><b>{pct(m.pd)}</b></div>
         <div><span>Report rate</span><b>{(m.rate * 3600).toFixed(2)} / h</b></div>
         <div><span>Median time (constant rate)</span><b>{fmtTime(medianTime(m.rate))}</b></div>
-        <div><span>P(found in 1 h), day/night</span><b>{pct(m.pts[6].dn)}</b></div>
-        <div><span>P(found in 24 h), day/night</span><b>{pct(last.dn)}</b></div>
+        <div><span>P(found in 1 h), day/night</span><b>{pct(m.p1h)}</b></div>
+        <div><span>P(found in 24 h), day/night</span><b>{pct(m.p24h)}</b></div>
       </section>
 
       <svg viewBox={'0 0 ' + W + ' ' + H} className="chart" role="img"
-        aria-label="Probability the tag is found over 24 hours">
+        aria-label="Probability the tag is found over time">
         {[0, 0.5, 1].map((p) => (
           <g key={p}>
             <line x1={L} x2={W - R} y1={sy(p)} y2={sy(p)} className="grid" />
             <text x={L - 6} y={sy(p) + 4} textAnchor="end">{p * 100}%</text>
           </g>
         ))}
-        {[0, 6, 12, 18, 24].map((h) => (
-          <text key={h} x={sx(h)} y={H - 10} textAnchor="middle">{h} h</text>
+        {[0, 0.25, 0.5, 0.75, 1].map((f) => (
+          <text key={f} x={sx(f * m.span, m.span)} y={H - 10} textAnchor={f === 1 ? "end" : "middle"}>
+            {fmtTime(f * m.span * 3600)}
+          </text>
         ))}
-        <polyline points={poly(m.pts, 'flat')} className="flat" />
-        <polyline points={poly(m.pts, 'dn')} className="dn" />
+        <polyline points={poly(m.pts, 'flat', m.span)} className="flat" />
+        <polyline points={poly(m.pts, 'dn', m.span)} className="dn" />
       </svg>
       <p className="legend">
         <span className="k flat" /> Constant rate (peak activity)
