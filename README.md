@@ -5,8 +5,8 @@ finding networks (the kind of network behind "find my lost tag" features).
 
 It answers two questions:
 
-1. Given finder density, movement, Bluetooth settings and report limits, how
-   long until a lost tag is found?
+1. Given finder density, movement, Bluetooth settings and the chance a finder can
+   upload a report, how long until a lost tag is found?
 2. Does the simulation agree with the closed-form math?
 
 > **Not affiliated with Apple.** Apple's real parameters are not public.
@@ -33,6 +33,7 @@ not a replacement for any of them.
     detection p_d  = 1 - (1 - d * p_rx)^(D / T_adv)
     report rate    = encounter rate * p_d * p_online
     P(found by t)  = 1 - exp(-report rate * t)
+    mean time      = 1 / report rate
     median time    = ln(2) / report rate
     day/night      = 1 - exp(-integral of report rate over time)
     linkable pairs = n(n-1)/2 * q^2   (our own assumption model)
@@ -76,7 +77,8 @@ Reproduce:
 
 Each point is the mean of 100 runs (seed 42). Runs that do not finish within
 48 h are dropped. sim/formula is simulated mean time divided by formula mean
-time.
+time. The formula column uses p_d = 1 and p_online = 1, matching a simulator
+that detects instantly, so only the encounter rate is compared.
 
 **Straight-line walkers** (`--turn-prob 0`, the case the formula describes):
 
