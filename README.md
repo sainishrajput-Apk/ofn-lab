@@ -25,6 +25,7 @@ not a replacement for any of them.
 - `ofnlab/protocol.py`: toy 15-minute HMAC ID rotation (illustration only)
 - `tests/`: 15 Python tests (pytest and hypothesis)
 - `dashboard/`: React page with sliders; its JavaScript model has 13 tests
+- `scripts/make_golden.py`: regenerates the dashboard's reference values
 
 ## The math
 
@@ -128,7 +129,9 @@ Fixed ASSUMPTIONS in the dashboard: range 10 m, speed 1.4 m/s, scan duty 0.5,
 packet success 0.8, dwell 5 s, finder online 0.5.
 
 The 13 tests compare the JavaScript formulas with reference values stored in
-`dashboard/src/golden.json`.
+`dashboard/src/golden.json`. Those values come from the Python model:
+running `python scripts/make_golden.py` regenerates the file (it left the
+committed file unchanged when tested).
 
 ## Limitations (please read)
 
